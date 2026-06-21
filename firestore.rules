@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Permit read/write access to all collections for MVP prototyping.
+    // In a production app, use strict authentication and validation.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

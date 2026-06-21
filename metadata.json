@@ -1,0 +1,6 @@
+{
+  "name": "Webswap",
+  "description": "Media pembelajaran lingkungan hidup interaktif bertema 3D Nintendo dengan petualangan seru bersama Sowie, Pila, dan Piko",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

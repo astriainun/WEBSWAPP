@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student profile and progress",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "description": "Full name of the student" },
+        "kelas": { "type": "string", "description": "Class name" },
+        "nickname": { "type": "string", "description": "Nickname" },
+        "avatar": { "type": "string", "description": "Avatar URL or emoji" },
+        "registeredAt": { "type": "string", "format": "date-time" },
+        "xp": { "type": "number", "description": "Experience points" },
+        "level": { "type": "number", "description": "Current level" },
+        "streak": { "type": "number", "description": "Login streak" },
+        "stars": { "type": "number", "description": "Total stars earned" },
+        "quizzesDone": { "type": "number", "description": "Quizzes completed" },
+        "gamesDone": { "type": "number", "description": "Games completed" }
+      },
+      "required": ["fullName", "kelas", "nickname", "registeredAt", "xp", "level", "streak", "stars", "quizzesDone", "gamesDone"]
+    },
+    "QuizEntry": {
+      "title": "QuizEntry",
+      "description": "A quiz score submitted by a student",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "nickname": { "type": "string" },
+        "kelas": { "type": "string" },
+        "quizType": { "type": "string" },
+        "stars": { "type": "number" },
+        "total": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" },
+        "mood": { "type": "string" }
+      },
+      "required": ["name", "quizType", "stars", "total", "date"]
+    },
+    "Thread": {
+      "title": "Discussion Thread",
+      "description": "A post in the discussion forum",
+      "type": "object",
+      "properties": {
+        "author": { "type": "string" },
+        "avatar": { "type": "string" },
+        "title": { "type": "string" },
+        "text": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "likes": { "type": "number" },
+        "tag": { "type": "string" }
+      },
+      "required": ["author", "avatar", "title", "text", "date", "likes"]
+    },
+    "Reply": {
+      "title": "Thread Reply",
+      "description": "A reply to a discussion thread",
+      "type": "object",
+      "properties": {
+        "author": { "type": "string" },
+        "avatar": { "type": "string" },
+        "text": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["author", "avatar", "text", "date"]
+    },
+    "GroupChat": {
+      "title": "Group Chat Message",
+      "description": "A live real-time chat message in the class group space",
+      "type": "object",
+      "properties": {
+        "author": { "type": "string" },
+        "avatar": { "type": "string" },
+        "text": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "mediaType": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "studentId": { "type": "string" }
+      },
+      "required": ["author", "avatar", "text", "date", "studentId"]
+    }
+  },
+  "firestore": {
+    "students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Stores student profiles and their progress"
+    },
+    "quiz_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/QuizEntry" },
+      "description": "Stores all quiz scores for the class leaderboard"
+    },
+    "threads/{threadId}": {
+      "schema": { "$ref": "#/entities/Thread" },
+      "description": "Stores discussion threads"
+    },
+    "threads/{threadId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/Reply" },
+      "description": "Stores replies to a specific thread"
+    },
+    "group_chats/{messageId}": {
+      "schema": { "$ref": "#/entities/GroupChat" },
+      "description": "Stores real-time group chat messages for the SDN MEKARBIRU class"
+    }
+  }
+}
