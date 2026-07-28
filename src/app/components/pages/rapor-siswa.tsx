@@ -15,9 +15,9 @@ export function RaporSiswaSection() {
   useEffect(() => {
     if (isGuru) {
       setLoading(true);
-      fetchAllStudents().then(res => {
+      fetchAllStudents().then((res) => {
         // filter out Guru accounts from the student list
-        setStudents(res.filter(s => s.kelas !== "Guru"));
+        setStudents(res.filter((s) => s.kelas !== "Guru"));
         setLoading(false);
       });
     }
@@ -34,8 +34,8 @@ export function RaporSiswaSection() {
         Buku Rapor Siswa
       </h3>
       <p className="text-center text-sm font-semibold text-emerald-600 mb-6">
-        {isGuru 
-          ? "Laporan progres seluruh murid yang dapat dicetak." 
+        {isGuru
+          ? "Laporan progres seluruh murid yang dapat dicetak."
           : "Unduh laporan otomatis kemajuan belajar kamu dalam bentuk PDF."}
       </p>
 
@@ -48,7 +48,7 @@ export function RaporSiswaSection() {
             </div>
           ) : (
             <div className="flex flex-col gap-3">
-              {students.map(s => (
+              {students.map((s) => (
                 <RaporCard key={s.id} studentRecord={s} isGuru={true} />
               ))}
             </div>
@@ -64,10 +64,16 @@ export function RaporSiswaSection() {
   );
 }
 
-export function RaporCard({ studentRecord, isGuru }: { studentRecord?: StudentRecord, isGuru: boolean }) {
+export function RaporCard({
+  studentRecord,
+  isGuru,
+}: {
+  studentRecord?: StudentRecord;
+  isGuru: boolean;
+}) {
   const { student, user, classLeaderboard } = useStore();
   const [generating, setGenerating] = useState(false);
-  
+
   // Use either the passed record (for teacher viewing a student) or current store context (for student viewing themself)
   const targetStudent = studentRecord || {
     id: student?.supabaseId || "",
@@ -78,33 +84,53 @@ export function RaporCard({ studentRecord, isGuru }: { studentRecord?: StudentRe
     progress: {
       xp: user.xp,
       level: user.level,
-      quizzesDone: classLeaderboard.filter((e) => e.nickname === student?.nickname || e.name === student?.fullName).length,
+      quizzesDone: classLeaderboard.filter(
+        (e) => e.nickname === student?.nickname || e.name === student?.fullName,
+      ).length,
       gamesDone: user.trash,
       badges: user.badges || [],
-    }
+    },
   };
 
-  const studentEntries = classLeaderboard.filter(e => e.nickname === targetStudent.nickname || e.name === targetStudent.fullName);
-  const pretestEntry = studentEntries.find(e => e.quizType === "pretest");
-  const posttestEntry = studentEntries.find(e => e.quizType === "posttest");
-  
-  const pretestScore = pretestEntry ? Math.round((pretestEntry.stars / Math.max(pretestEntry.total, 1)) * 100) : 0;
-  const posttestScore = posttestEntry ? Math.round((posttestEntry.stars / Math.max(posttestEntry.total, 1)) * 100) : 0;
-  const pretestText = pretestEntry ? `${pretestScore} / 100` : "Belum Mengerjakan";
-  const posttestText = posttestEntry ? `${posttestScore} / 100` : "Belum Mengerjakan";
+  const studentEntries = classLeaderboard.filter(
+    (e) =>
+      e.nickname === targetStudent.nickname ||
+      e.name === targetStudent.fullName,
+  );
+  const pretestEntry = studentEntries.find((e) => e.quizType === "pretest");
+  const posttestEntry = studentEntries.find((e) => e.quizType === "posttest");
+
+  const pretestScore = pretestEntry
+    ? Math.round((pretestEntry.stars / Math.max(pretestEntry.total, 1)) * 100)
+    : 0;
+  const posttestScore = posttestEntry
+    ? Math.round((posttestEntry.stars / Math.max(posttestEntry.total, 1)) * 100)
+    : 0;
+  const pretestText = pretestEntry
+    ? `${pretestScore} / 100`
+    : "Belum Mengerjakan";
+  const posttestText = posttestEntry
+    ? `${posttestScore} / 100`
+    : "Belum Mengerjakan";
 
   const handleDownload = async () => {
     setGenerating(true);
     // Create an off-screen element
-    const container = document.createElement('div');
-    container.style.position = 'absolute';
-    container.style.left = '-9999px';
-    container.style.top = '-9999px';
+    const container = document.createElement("div");
+    container.style.position = "absolute";
+    container.style.left = "-9999px";
+    container.style.top = "-9999px";
     document.body.appendChild(container);
 
     // Build the HTML component physically in DOM to get captured. Width is 794px for A4 proportions at 96dpi.
-    const d = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    
+    const d = new Date().toLocaleDateString("id-ID", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
     container.innerHTML = `
       <div id="rapor-pdf" style="width: 794px; padding: 40px; background: white; font-family: sans-serif; color: #1f2937;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 4px solid #10b981; padding-bottom: 20px; margin-bottom: 30px;">
@@ -161,11 +187,18 @@ export function RaporCard({ studentRecord, isGuru }: { studentRecord?: StudentRe
         <div style="background: #fff; border: 2px solid #e5e7eb; border-radius: 16px; padding: 20px;">
            <h3 style="font-size: 18px; margin: 0 0 16px 0; color: #374151;">Koleksi Lencana</h3>
            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-             ${(targetStudent.progress?.badges || []).map((b: string) => `
+             ${
+               (targetStudent.progress?.badges || [])
+                 .map(
+                   (b: string) => `
                <div style="background: #f3f4f6; padding: 8px 16px; border-radius: 999px; font-size: 24px; border: 1px solid #d1d5db;">
                  ${b}
                </div>
-             `).join('') || '<div style="font-size:14px; color:#9ca3af; font-style:italic;">Belum ada lencana</div>'}
+             `,
+                 )
+                 .join("") ||
+               '<div style="font-size:14px; color:#9ca3af; font-style:italic;">Belum ada lencana</div>'
+             }
            </div>
         </div>
         
@@ -176,21 +209,23 @@ export function RaporCard({ studentRecord, isGuru }: { studentRecord?: StudentRe
     `;
 
     try {
-      const el = document.getElementById('rapor-pdf');
+      const el = document.getElementById("rapor-pdf");
       if (el) {
         const canvas = await html2canvas(el, { scale: 2 });
-        const imgData = canvas.toDataURL('image/png');
+        const imgData = canvas.toDataURL("image/png");
         const pdf = new jsPDF({
           orientation: "portrait",
           unit: "mm",
-          format: "a4"
+          format: "a4",
         });
-        
+
         const pdfWidth = pdf.internal.pageSize.getWidth();
         const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-        
-        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-        pdf.save(`Rapor_WEBSWAP_${targetStudent.fullName.replace(/\s+/g, "_")}.pdf`);
+
+        pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+        pdf.save(
+          `Rapor_WEBSWAP_${targetStudent.fullName.replace(/\s+/g, "_")}.pdf`,
+        );
       }
     } catch (err) {
       console.error(err);
@@ -205,19 +240,27 @@ export function RaporCard({ studentRecord, isGuru }: { studentRecord?: StudentRe
       <div className="bg-white border-2 border-emerald-100 p-4 rounded-2xl flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-xl">
-             👤
+            👤
           </div>
           <div>
-            <div className="font-bold text-emerald-900">{targetStudent.fullName}</div>
-            <div className="text-xs font-semibold text-emerald-600">Total: {targetStudent.progress?.xp || 0} XP</div>
+            <div className="font-bold text-emerald-900">
+              {targetStudent.fullName}
+            </div>
+            <div className="text-xs font-semibold text-emerald-600">
+              Total: {targetStudent.progress?.xp || 0} XP
+            </div>
           </div>
         </div>
-        <button 
+        <button
           onClick={handleDownload}
           disabled={generating}
           className="bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:text-white p-3 rounded-xl transition-colors shrink-0 disabled:opacity-50"
         >
-          {generating ? <Loader size={20} className="animate-spin" /> : <FileDown size={20} />}
+          {generating ? (
+            <Loader size={20} className="animate-spin" />
+          ) : (
+            <FileDown size={20} />
+          )}
         </button>
       </div>
     );
@@ -229,7 +272,11 @@ export function RaporCard({ studentRecord, isGuru }: { studentRecord?: StudentRe
       disabled={generating}
       className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-4 rounded-2xl shadow-lg border-b-4 border-indigo-800 active:translate-y-1 active:border-b-0 transition-transform flex items-center justify-center gap-2 disabled:opacity-75 disabled:active:translate-y-0 disabled:active:border-b-4"
     >
-      {generating ? <Loader size={24} className="animate-spin" /> : <FileDown size={24} />}
+      {generating ? (
+        <Loader size={24} className="animate-spin" />
+      ) : (
+        <FileDown size={24} />
+      )}
       {generating ? "Menyiapkan Rapor..." : "Unduh PDF Rapor"}
     </button>
   );

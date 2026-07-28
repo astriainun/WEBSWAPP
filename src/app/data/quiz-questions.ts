@@ -2,7 +2,12 @@
 // Mengukur SIKAP & KARAKTER (bukan kognitif murni). Termasuk soal HOTS (analisis).
 // Pretest dan Posttest memakai soal yang SAMA.
 
-export type QuizQuestion = { q: string; options: string[]; answer: number; type?: "sikap" | "hots" };
+export type QuizQuestion = {
+  q: string;
+  options: string[];
+  answer: number;
+  type?: "sikap" | "hots";
+};
 
 export const PRETEST_POSTTEST_QUESTIONS: QuizQuestion[] = [
   {
@@ -94,7 +99,7 @@ export const PRETEST_POSTTEST_QUESTIONS: QuizQuestion[] = [
     type: "hots",
   },
   {
-    q: "Kamu ingin mendapatkan poin di platform WEBSWAP dengan cara menukarkan sampah bungkus kopi plastik dari rumah. Namun, bungkus tersebut masih lengket oleh sisa gula. Apa tindakan yang harus kamu lakukan sebelum memfotonya?",
+    q: "Kamu ingin mendapatkan poin di Media Simulasi WEBSWAP dengan cara menukarkan sampah bungkus kopi plastik dari rumah. Namun, bungkus tersebut masih lengket oleh sisa gula. Apa tindakan yang harus kamu lakukan sebelum memfotonya?",
     options: [
       "Membuangnya ke tempat sampah karena sudah kotor dan tidak berguna.",
       "Mencucinya dengan sedikit air sabun, menjemurnya hingga kering, baru kemudian difoto dan disetorkan.",
@@ -127,7 +132,7 @@ export const PRETEST_POSTTEST_QUESTIONS: QuizQuestion[] = [
     type: "hots",
   },
   {
-    q: "Teman-teman mengejekmu dengan sebutan \"pemulung\" karena kamu memungut sampah botol plastik bersih di lapangan untuk didaur ulang. Respons tindakan terbaik yang menunjukkan karakter peduli lingkunganmu adalah...",
+    q: 'Teman-teman mengejekmu dengan sebutan "pemulung" karena kamu memungut sampah botol plastik bersih di lapangan untuk didaur ulang. Respons tindakan terbaik yang menunjukkan karakter peduli lingkunganmu adalah...',
     options: [
       "Marah besar dan membuang kembali botol tersebut ke tengah lapangan.",
       "Menangis dan melaporkan mereka ke guru agar mereka dihukum.",
@@ -235,12 +240,22 @@ export const MISI_KUIS_QUESTIONS: QuizQuestion[] = [
   },
   {
     q: "Maskot PILA dikenal dengan cirinya yaitu...",
-    options: ["Memakai kacamata", "Memakai topi merah", "Memakai hijab hijau", "Membawa sapu"],
+    options: [
+      "Memakai kacamata",
+      "Memakai topi merah",
+      "Memakai hijab hijau",
+      "Membawa sapu",
+    ],
     answer: 2,
   },
   {
     q: "Maskot PIKO memiliki ciri khas memakai...",
-    options: ["Topi merah", "Kacamata renang", "Jas hujan", "Sepatu bot kuning"],
+    options: [
+      "Topi merah",
+      "Kacamata renang",
+      "Jas hujan",
+      "Sepatu bot kuning",
+    ],
     answer: 0,
   },
   {
@@ -250,7 +265,12 @@ export const MISI_KUIS_QUESTIONS: QuizQuestion[] = [
   },
   {
     q: "Lencana 'Hero Lingkungan' diberikan kepada siswa yang...",
-    options: ["Sering membeli sampah plastik", "Cepat menyelesaikan puzzle", "Aktif belajar memilah sampah dan peduli lingkungan", "Mengumpulkan uang banyak"],
+    options: [
+      "Sering membeli sampah plastik",
+      "Cepat menyelesaikan puzzle",
+      "Aktif belajar memilah sampah dan peduli lingkungan",
+      "Mengumpulkan uang banyak",
+    ],
     answer: 2,
   },
   {
@@ -265,47 +285,92 @@ export const MISI_KUIS_QUESTIONS: QuizQuestion[] = [
   },
   {
     q: "Tong sampah warna merah di WEBSWAP digunakan untuk menampung...",
-    options: ["B3 (Bahan Berbahaya)", "Sisa sayuran", "Botol minuman", "Bungkus snack"],
+    options: [
+      "B3 (Bahan Berbahaya)",
+      "Sisa sayuran",
+      "Botol minuman",
+      "Bungkus snack",
+    ],
     answer: 0,
   },
   {
     q: "Mengapa kita perlu memilah sampah seperti yang diajarkan SOWIE?",
-    options: ["Agar tempat sampah terlihat penuh", "Mempermudah daur ulang dan mencegah pencemaran", "Karena disuruh guru", "Agar sampah lebih berat"],
+    options: [
+      "Agar tempat sampah terlihat penuh",
+      "Mempermudah daur ulang dan mencegah pencemaran",
+      "Karena disuruh guru",
+      "Agar sampah lebih berat",
+    ],
     answer: 1,
   },
   {
     q: "Eco Quiz di WEBSWAP ditujukan agar siswa bisa...",
-    options: ["Bermain-main saja", "Meninggalkan pelajaran", "Mengumpulkan XP, bintang, dan mengingat cara memilah sampah", "Menonton animasi SOWIE"],
+    options: [
+      "Bermain-main saja",
+      "Meninggalkan pelajaran",
+      "Mengumpulkan XP, bintang, dan mengingat cara memilah sampah",
+      "Menonton animasi SOWIE",
+    ],
     answer: 2,
   },
   {
     q: "Bintang yang didapat di Eco Quiz akan masuk ke dalam...",
-    options: ["Kotak pensil", "Celengan", "Leaderboard Kelas (Papan Skor)", "Buku tulis"],
+    options: [
+      "Kotak pensil",
+      "Celengan",
+      "Leaderboard Kelas (Papan Skor)",
+      "Buku tulis",
+    ],
     answer: 2,
   },
   {
     q: "Saat SOWIE melihat banyak sampah plastik di sekolah, SOWIE akan merasa...",
-    options: ["Sangat gembira", "Biasa saja", "Sedih karena bumi jadi kotor", "Marah pada gurau"],
+    options: [
+      "Sangat gembira",
+      "Biasa saja",
+      "Sedih karena bumi jadi kotor",
+      "Marah pada gurau",
+    ],
     answer: 2,
   },
   {
     q: "Game 'Tarik Tambang' di WEBSWAP mengajarkan kita tentang...",
-    options: ["Mencari sampah organik", "Melawan monster sampah dengan kekuatan bersama dan memilah B3", "Mencabut rumput", "Permainan tradisional semata"],
+    options: [
+      "Mencari sampah organik",
+      "Melawan monster sampah dengan kekuatan bersama dan memilah B3",
+      "Mencabut rumput",
+      "Permainan tradisional semata",
+    ],
     answer: 1,
   },
   {
     q: "Sampah jenis apa yang dapat diubah menjadi pupuk kompos?",
-    options: ["Organik (sisa makanan, daun)", "Anorganik (plastik, kaca)", "B3 (baterai, obat)", "Kertas (kardus kotor)"],
+    options: [
+      "Organik (sisa makanan, daun)",
+      "Anorganik (plastik, kaca)",
+      "B3 (baterai, obat)",
+      "Kertas (kardus kotor)",
+    ],
     answer: 0,
   },
   {
     q: "Dalam game 'Mencocokkan', kamu harus...",
-    options: ["Menghitung jumlah sampah", "Mencocokkan pasangan kartu sampah yang sama", "Membuang kartu ke tempat sampah", "Mewarnai kartu"],
+    options: [
+      "Menghitung jumlah sampah",
+      "Mencocokkan pasangan kartu sampah yang sama",
+      "Membuang kartu ke tempat sampah",
+      "Mewarnai kartu",
+    ],
     answer: 1,
   },
   {
     q: "Sikap 'Reduce' atau mengurangi sampah berarti...",
-    options: ["Membuang sampah lebih sedikit", "Mencegah penggunaan bahan yang berpotensi jadi sampah, seperti menolak sedotan plastik", "Menimbun sampah di kebun", "Membeli banyak barang baru"],
+    options: [
+      "Membuang sampah lebih sedikit",
+      "Mencegah penggunaan bahan yang berpotensi jadi sampah, seperti menolak sedotan plastik",
+      "Menimbun sampah di kebun",
+      "Membeli banyak barang baru",
+    ],
     answer: 1,
   },
   {
@@ -315,7 +380,12 @@ export const MISI_KUIS_QUESTIONS: QuizQuestion[] = [
   },
   {
     q: "Apa tindakan pertama saat melihat teman membuang sampah sembarangan?",
-    options: ["Menegur dengan sopan & mengajak buang ke tempatnya", "Memukulnya", "Melaporkan ke polisi", "Pura-pura tidak melihat"],
+    options: [
+      "Menegur dengan sopan & mengajak buang ke tempatnya",
+      "Memukulnya",
+      "Melaporkan ke polisi",
+      "Pura-pura tidak melihat",
+    ],
     answer: 0,
   },
   {
@@ -325,7 +395,12 @@ export const MISI_KUIS_QUESTIONS: QuizQuestion[] = [
   },
   {
     q: "Sebagai pahlawan lingkungan WEBSWAP, janji kita adalah...",
-    options: ["Tidur setelah makan", "Selalu menjaga kebersihan dengan 3R: Reduce, Reuse, Recycle", "Hanya belajar membaca buku", "Bermain game tanpa ingat waktu"],
+    options: [
+      "Tidur setelah makan",
+      "Selalu menjaga kebersihan dengan 3R: Reduce, Reuse, Recycle",
+      "Hanya belajar membaca buku",
+      "Bermain game tanpa ingat waktu",
+    ],
     answer: 1,
   },
 ];

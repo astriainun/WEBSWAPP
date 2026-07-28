@@ -3,18 +3,62 @@ import { motion } from "motion/react";
 import { useStore } from "../../store";
 import { AvatarImage } from "../avatar-utils";
 import { Icon3D } from "../icon3d";
-import { Upload, ChevronRight, Check, MessageCircle, Send, Heart, Share2, Users, Eye, Sparkles } from "lucide-react";
-import { fetchAllPosters, uploadPosterData, togglePosterLike, addPosterComment, type Poster } from "../../../utils/api";
+import {
+  Upload,
+  ChevronRight,
+  Check,
+  MessageCircle,
+  Send,
+  Heart,
+  Share2,
+  Users,
+  Eye,
+  Sparkles,
+} from "lucide-react";
+import {
+  fetchAllPosters,
+  uploadPosterData,
+  togglePosterLike,
+  addPosterComment,
+  type Poster,
+} from "../../../utils/api";
 
-type ChatMsg = { id: number; name: string; avatar: string; text: string; me?: boolean };
+type ChatMsg = {
+  id: number;
+  name: string;
+  avatar: string;
+  text: string;
+  me?: boolean;
+};
 
 export function MisiProyek({ compact = false }: { compact?: boolean }) {
-  const { projectSteps, toggleStep, projectMembers, posterUploaded, uploadPoster, pushToast, student, user } = useStore();
+  const {
+    projectSteps,
+    toggleStep,
+    projectMembers,
+    posterUploaded,
+    uploadPoster,
+    pushToast,
+    student,
+    user,
+  } = useStore();
   const fileRef = useRef<HTMLInputElement>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [chat, setChat] = useState<ChatMsg[]>([
-    { id: 1, name: "Aisyah", avatar: "https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Cat%20face/3D/cat_face_3d.png", text: "Aku udah mulai sketsanya ya!" },
-    { id: 2, name: "Bima", avatar: "https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Tiger%20face/3D/tiger_face_3d.png", text: "Kalimat utama: 'Pilah Sampahmu, Selamatkan Bumimu'" },
+    {
+      id: 1,
+      name: "Aisyah",
+      avatar:
+        "https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Cat%20face/3D/cat_face_3d.png",
+      text: "Aku udah mulai sketsanya ya!",
+    },
+    {
+      id: 2,
+      name: "Bima",
+      avatar:
+        "https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Tiger%20face/3D/tiger_face_3d.png",
+      text: "Kalimat utama: 'Pilah Sampahmu, Selamatkan Bumimu'",
+    },
   ]);
   const [draft, setDraft] = useState("");
 
@@ -31,7 +75,9 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   // Comment state
-  const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
+  const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>(
+    {},
+  );
   const [viewingPoster, setViewingPoster] = useState<string | null>(null);
 
   const currentUserId = student?.nickname || user.name;
@@ -79,13 +125,13 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
     setLoading(true);
     try {
       const success = await uploadPosterData({
-          groupName,
-          members,
-          imageData: selectedImage,
-          uploadedBy: currentUserId,
-          timestamp: Date.now(),
-          likes: [],
-          comments: []
+        groupName,
+        members,
+        imageData: selectedImage,
+        uploadedBy: currentUserId,
+        timestamp: Date.now(),
+        likes: [],
+        comments: [],
       });
 
       if (success) {
@@ -110,12 +156,12 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
 
   async function toggleLike(posterId: string) {
     try {
-      const poster = posters.find(p => p.id === posterId);
+      const poster = posters.find((p) => p.id === posterId);
       if (!poster) return;
-      
+
       const isLiked = poster.likes.includes(currentUserId);
       await togglePosterLike(posterId, currentUserId, isLiked);
-      
+
       // Update local state
       setPosters((prev) =>
         prev.map((p) =>
@@ -126,8 +172,8 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
                   ? [...p.likes, currentUserId]
                   : p.likes.filter((id) => id !== currentUserId),
               }
-            : p
-        )
+            : p,
+        ),
       );
       pushToast(!isLiked ? "❤️ Liked!" : "Like dibatalkan", "info");
     } catch (err) {
@@ -141,20 +187,22 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
 
     try {
       const commentObj = {
-          id: Date.now().toString(),
-          userId: currentUserId,
-          userName: currentUserId,
-          userAvatar: user.avatar || "🧒",
-          text,
-          timestamp: Date.now()
+        id: Date.now().toString(),
+        userId: currentUserId,
+        userName: currentUserId,
+        userAvatar: user.avatar || "🧒",
+        text,
+        timestamp: Date.now(),
       };
       await addPosterComment(posterId, commentObj);
 
       // Update local state
       setPosters((prev) =>
         prev.map((p) =>
-          p.id === posterId ? { ...p, comments: [...p.comments, commentObj] } : p
-        )
+          p.id === posterId
+            ? { ...p, comments: [...p.comments, commentObj] }
+            : p,
+        ),
       );
       setCommentDrafts((prev) => ({ ...prev, [posterId]: "" }));
       pushToast("Komentar terkirim! 💬", "success");
@@ -165,7 +213,16 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
 
   function send() {
     if (!draft.trim()) return;
-    setChat((c) => [...c, { id: Date.now(), name: "Kids", avatar: "🐰", text: draft.trim(), me: true }]);
+    setChat((c) => [
+      ...c,
+      {
+        id: Date.now(),
+        name: "Kids",
+        avatar: "🐰",
+        text: draft.trim(),
+        me: true,
+      },
+    ]);
     setDraft("");
     pushToast("Pesan terkirim ke tim", "info");
   }
@@ -202,17 +259,31 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div className={`rounded-3xl bg-gradient-to-br from-amber-100 via-yellow-50 to-white border border-white shadow-[0_8px_0_rgba(16,124,16,0.1)] p-6 relative overflow-hidden`}>
+    <div
+      className={`rounded-3xl bg-gradient-to-br from-amber-100 via-yellow-50 to-white border border-white shadow-[0_8px_0_rgba(16,124,16,0.1)] p-6 relative overflow-hidden`}
+    >
       <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-amber-200/40" />
 
       <div className="relative">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <div className="text-emerald-900" style={{ fontSize: compact ? 16 : 20, fontWeight: 700 }}>🎨 Poster Lingkungan: "Sampahku, Tanggung Jawabku"</div>
-            <div className="text-emerald-700/80 mt-1" style={{ fontSize: 12 }}>Proyek kelompok 5 anggota · Tema: Sampah</div>
+            <div
+              className="text-emerald-900"
+              style={{ fontSize: compact ? 16 : 20, fontWeight: 700 }}
+            >
+              🎨 Poster Lingkungan: "Sampahku, Tanggung Jawabku"
+            </div>
+            <div className="text-emerald-700/80 mt-1" style={{ fontSize: 12 }}>
+              Proyek kelompok 5 anggota · Tema: Sampah
+            </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="bg-amber-500 text-white rounded-full px-3 py-1 shadow" style={{ fontSize: 11, fontWeight: 600 }}>🎨 Aktif</span>
+            <span
+              className="bg-amber-500 text-white rounded-full px-3 py-1 shadow"
+              style={{ fontSize: 11, fontWeight: 600 }}
+            >
+              🎨 Aktif
+            </span>
           </div>
         </div>
 
@@ -221,7 +292,9 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
           <button
             onClick={() => setView("workspace")}
             className={`px-4 py-2 rounded-xl flex items-center gap-2 transition-all ${
-              view === "workspace" ? "bg-emerald-500 text-white shadow" : "text-emerald-700 hover:bg-emerald-50"
+              view === "workspace"
+                ? "bg-emerald-500 text-white shadow"
+                : "text-emerald-700 hover:bg-emerald-50"
             }`}
             style={{ fontSize: 12, fontWeight: 600 }}
           >
@@ -230,7 +303,9 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
           <button
             onClick={() => setView("gallery")}
             className={`px-4 py-2 rounded-xl flex items-center gap-2 transition-all ${
-              view === "gallery" ? "bg-emerald-500 text-white shadow" : "text-emerald-700 hover:bg-emerald-50"
+              view === "gallery"
+                ? "bg-emerald-500 text-white shadow"
+                : "text-emerald-700 hover:bg-emerald-50"
             }`}
             style={{ fontSize: 12, fontWeight: 600 }}
           >
@@ -244,20 +319,40 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
             <div className={compact ? "" : "col-span-4"}>
               <div className="aspect-[3/4] rounded-2xl bg-gradient-to-br from-emerald-400 via-lime-400 to-yellow-300 shadow-lg shadow-amber-300/40 grid place-items-center text-white relative overflow-hidden border-4 border-white">
                 {previewUrl ? (
-                  <img src={previewUrl} alt="poster" className="absolute inset-0 w-full h-full object-cover" />
+                  <img
+                    src={previewUrl}
+                    alt="poster"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
                 ) : (
                   <div className="text-7xl">🌍</div>
                 )}
                 <div className="absolute bottom-3 left-3 right-3 bg-white/90 rounded-xl p-2 text-center">
-                  <div className="text-emerald-700" style={{ fontSize: 11, fontWeight: 700 }}>"PILAH SAMPAHMU"</div>
-                  <div className="text-emerald-700/70" style={{ fontSize: 9 }}>{posterUploaded ? "Final · Terunggah" : "Draft 2"}</div>
+                  <div
+                    className="text-emerald-700"
+                    style={{ fontSize: 11, fontWeight: 700 }}
+                  >
+                    "PILAH SAMPAHMU"
+                  </div>
+                  <div className="text-emerald-700/70" style={{ fontSize: 9 }}>
+                    {posterUploaded ? "Final · Terunggah" : "Draft 2"}
+                  </div>
                 </div>
-                <div className={`absolute top-2 left-2 ${posterUploaded ? "bg-emerald-500" : "bg-rose-500"} text-white rounded-full px-2 py-0.5`} style={{ fontSize: 9, fontWeight: 700 }}>
+                <div
+                  className={`absolute top-2 left-2 ${posterUploaded ? "bg-emerald-500" : "bg-rose-500"} text-white rounded-full px-2 py-0.5`}
+                  style={{ fontSize: 9, fontWeight: 700 }}
+                >
                   {posterUploaded ? "FINAL" : "DRAFT"}
                 </div>
               </div>
 
-              <input ref={fileRef} type="file" accept="image/*" onChange={handleFile} className="hidden" />
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                onChange={handleFile}
+                className="hidden"
+              />
               <button
                 onClick={() => fileRef.current?.click()}
                 className="mt-3 w-full bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl py-2.5 flex items-center justify-center gap-2 shadow-[0_4px_0_rgba(0,0,0,0.15)]"
@@ -267,99 +362,180 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
               </button>
             </div>
 
-          {/* Info & checklist */}
-          <div className={compact ? "" : "col-span-8 flex flex-col"}>
-            <div>
-              <div className="text-emerald-700" style={{ fontSize: 12, fontWeight: 600 }}>👥 Tim Hijau · {projectMembers.length} anggota</div>
-              <div className="flex items-start gap-2 mt-2 flex-wrap">
-                {projectMembers.map((a) => (
-                  <div key={a.name} className="flex flex-col items-center" title={`${a.name} – ${a.role}`}>
-                    <div className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${a.color} grid place-items-center border-2 border-white shadow p-1`}>
-                      <AvatarImage avatar={a.avatar} />
-                    </div>
-                    <div className="text-emerald-900 mt-1" style={{ fontSize: 10, fontWeight: 600 }}>{a.name}</div>
-                    <div className="text-emerald-700/60" style={{ fontSize: 9 }}>{a.role}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {projectSteps.map((s) => (
-                <button
-                  key={s.id}
-                  onClick={() => toggleStep(s.id)}
-                  className={`flex items-center gap-2 rounded-xl px-3 py-2.5 border text-left transition-all ${
-                    s.done ? "bg-emerald-50 border-emerald-200" : "bg-white border-amber-200 hover:border-amber-400"
-                  }`}
+            {/* Info & checklist */}
+            <div className={compact ? "" : "col-span-8 flex flex-col"}>
+              <div>
+                <div
+                  className="text-emerald-700"
+                  style={{ fontSize: 12, fontWeight: 600 }}
                 >
-                  <div className={`w-5 h-5 rounded-md grid place-items-center ${s.done ? "bg-emerald-500 text-white" : "bg-white border border-amber-300 text-transparent"}`}>
-                    <Check size={14} />
-                  </div>
-                  <span className={s.done ? "text-emerald-800 line-through opacity-70" : "text-emerald-900"} style={{ fontSize: 12 }}>{s.label}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-4">
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-emerald-700" style={{ fontSize: 11, fontWeight: 600 }}>Progress Tim</span>
-                <span className="text-emerald-700" style={{ fontSize: 11, fontWeight: 700 }}>{Math.round(progress)}% · {done}/{projectSteps.length}</span>
-              </div>
-              <div className="h-2.5 w-full bg-white/80 rounded-full overflow-hidden border border-amber-100">
-                <div className="h-full bg-gradient-to-r from-emerald-400 to-lime-500 rounded-full transition-all" style={{ width: `${progress}%` }} />
-              </div>
-              <div className="text-emerald-700/70 mt-1" style={{ fontSize: 11 }}>⏰ Tenggat: 22 Mei 2026 · Hadiah +250 XP & Lencana 🎨</div>
-            </div>
-
-            {/* Tim chat */}
-            <div className="mt-5 bg-white rounded-2xl border border-amber-200 p-3">
-              <div className="flex items-center gap-2 text-emerald-900 mb-2" style={{ fontSize: 13, fontWeight: 700 }}>
-                <MessageCircle size={14} /> Obrolan Tim
-              </div>
-              <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
-                {chat.map((m) => (
-                  <div key={m.id} className={`flex items-start gap-2 ${m.me ? "flex-row-reverse" : ""}`}>
-                    <div className="w-8 h-8 rounded-full bg-emerald-100 p-0.5 shrink-0 grid place-items-center">
-                      <AvatarImage avatar={m.avatar} className="w-6 h-6 object-contain" />
+                  👥 Tim Hijau · {projectMembers.length} anggota
+                </div>
+                <div className="flex items-start gap-2 mt-2 flex-wrap">
+                  {projectMembers.map((a) => (
+                    <div
+                      key={a.name}
+                      className="flex flex-col items-center"
+                      title={`${a.name} – ${a.role}`}
+                    >
+                      <div
+                        className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${a.color} grid place-items-center border-2 border-white shadow p-1`}
+                      >
+                        <AvatarImage avatar={a.avatar} />
+                      </div>
+                      <div
+                        className="text-emerald-900 mt-1"
+                        style={{ fontSize: 10, fontWeight: 600 }}
+                      >
+                        {a.name}
+                      </div>
+                      <div
+                        className="text-emerald-700/60"
+                        style={{ fontSize: 9 }}
+                      >
+                        {a.role}
+                      </div>
                     </div>
-                    <div className={`rounded-2xl px-3 py-2 max-w-[80%] ${m.me ? "bg-emerald-500 text-white" : "bg-emerald-50 text-emerald-900"}`} style={{ fontSize: 12 }}>
-                      <div className="opacity-70" style={{ fontSize: 10 }}>{m.name}</div>
-                      {m.text}
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {projectSteps.map((s) => (
+                  <button
+                    key={s.id}
+                    onClick={() => toggleStep(s.id)}
+                    className={`flex items-center gap-2 rounded-xl px-3 py-2.5 border text-left transition-all ${
+                      s.done
+                        ? "bg-emerald-50 border-emerald-200"
+                        : "bg-white border-amber-200 hover:border-amber-400"
+                    }`}
+                  >
+                    <div
+                      className={`w-5 h-5 rounded-md grid place-items-center ${s.done ? "bg-emerald-500 text-white" : "bg-white border border-amber-300 text-transparent"}`}
+                    >
+                      <Check size={14} />
                     </div>
-                  </div>
+                    <span
+                      className={
+                        s.done
+                          ? "text-emerald-800 line-through opacity-70"
+                          : "text-emerald-900"
+                      }
+                      style={{ fontSize: 12 }}
+                    >
+                      {s.label}
+                    </span>
+                  </button>
                 ))}
               </div>
-              <div className="mt-2 flex gap-2">
-                <input
-                  value={draft}
-                  onChange={(e) => setDraft(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && send()}
-                  placeholder="Tulis pesan untuk tim..."
-                  className="flex-1 bg-emerald-50 rounded-xl px-3 py-2 outline-none border border-transparent focus:border-emerald-300"
-                  style={{ fontSize: 12 }}
-                />
-                <button onClick={send} className="bg-emerald-500 text-white rounded-xl px-3 grid place-items-center">
-                  <Send size={14} />
-                </button>
+
+              <div className="mt-4">
+                <div className="flex items-center justify-between mb-1">
+                  <span
+                    className="text-emerald-700"
+                    style={{ fontSize: 11, fontWeight: 600 }}
+                  >
+                    Progress Tim
+                  </span>
+                  <span
+                    className="text-emerald-700"
+                    style={{ fontSize: 11, fontWeight: 700 }}
+                  >
+                    {Math.round(progress)}% · {done}/{projectSteps.length}
+                  </span>
+                </div>
+                <div className="h-2.5 w-full bg-white/80 rounded-full overflow-hidden border border-amber-100">
+                  <div
+                    className="h-full bg-gradient-to-r from-emerald-400 to-lime-500 rounded-full transition-all"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+                <div
+                  className="text-emerald-700/70 mt-1"
+                  style={{ fontSize: 11 }}
+                >
+                  ⏰ Tenggat: 22 Mei 2026 · Hadiah +250 XP & Lencana 🎨
+                </div>
+              </div>
+
+              {/* Tim chat */}
+              <div className="mt-5 bg-white rounded-2xl border border-amber-200 p-3">
+                <div
+                  className="flex items-center gap-2 text-emerald-900 mb-2"
+                  style={{ fontSize: 13, fontWeight: 700 }}
+                >
+                  <MessageCircle size={14} /> Obrolan Tim
+                </div>
+                <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
+                  {chat.map((m) => (
+                    <div
+                      key={m.id}
+                      className={`flex items-start gap-2 ${m.me ? "flex-row-reverse" : ""}`}
+                    >
+                      <div className="w-8 h-8 rounded-full bg-emerald-100 p-0.5 shrink-0 grid place-items-center">
+                        <AvatarImage
+                          avatar={m.avatar}
+                          className="w-6 h-6 object-contain"
+                        />
+                      </div>
+                      <div
+                        className={`rounded-2xl px-3 py-2 max-w-[80%] ${m.me ? "bg-emerald-500 text-white" : "bg-emerald-50 text-emerald-900"}`}
+                        style={{ fontSize: 12 }}
+                      >
+                        <div className="opacity-70" style={{ fontSize: 10 }}>
+                          {m.name}
+                        </div>
+                        {m.text}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-2 flex gap-2">
+                  <input
+                    value={draft}
+                    onChange={(e) => setDraft(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && send()}
+                    placeholder="Tulis pesan untuk tim..."
+                    className="flex-1 bg-emerald-50 rounded-xl px-3 py-2 outline-none border border-transparent focus:border-emerald-300"
+                    style={{ fontSize: 12 }}
+                  />
+                  <button
+                    onClick={send}
+                    className="bg-emerald-500 text-white rounded-xl px-3 grid place-items-center"
+                  >
+                    <Send size={14} />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
         ) : (
           // Gallery View
           <div>
             {loading && (
               <div className="text-center py-10">
-                <div className="text-emerald-700" style={{ fontSize: 14 }}>Memuat gallery... 🎨</div>
+                <div className="text-emerald-700" style={{ fontSize: 14 }}>
+                  Memuat gallery... 🎨
+                </div>
               </div>
             )}
 
             {!loading && posters.length === 0 && (
               <div className="text-center py-10 bg-white/50 rounded-2xl">
                 <div className="text-5xl mb-3">🖼️</div>
-                <div className="text-emerald-900" style={{ fontSize: 16, fontWeight: 700 }}>Belum ada poster terunggah</div>
-                <div className="text-emerald-700/70 mt-1" style={{ fontSize: 12 }}>Jadilah yang pertama unggah poster kelompokmu!</div>
+                <div
+                  className="text-emerald-900"
+                  style={{ fontSize: 16, fontWeight: 700 }}
+                >
+                  Belum ada poster terunggah
+                </div>
+                <div
+                  className="text-emerald-700/70 mt-1"
+                  style={{ fontSize: 12 }}
+                >
+                  Jadilah yang pertama unggah poster kelompokmu!
+                </div>
               </div>
             )}
 
@@ -368,14 +544,30 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
               <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 backdrop-blur-sm p-4">
                 <div className="bg-white rounded-3xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
                   <div className="flex items-center justify-between mb-4">
-                    <div className="text-emerald-900" style={{ fontSize: 18, fontWeight: 700 }}>🎨 Unggah Poster ke Gallery</div>
-                    <button onClick={() => setShowUploadForm(false)} className="text-emerald-700 hover:bg-emerald-50 rounded-xl px-3 py-1" style={{ fontSize: 20 }}>✕</button>
+                    <div
+                      className="text-emerald-900"
+                      style={{ fontSize: 18, fontWeight: 700 }}
+                    >
+                      🎨 Unggah Poster ke Gallery
+                    </div>
+                    <button
+                      onClick={() => setShowUploadForm(false)}
+                      className="text-emerald-700 hover:bg-emerald-50 rounded-xl px-3 py-1"
+                      style={{ fontSize: 20 }}
+                    >
+                      ✕
+                    </button>
                   </div>
 
                   <div className="space-y-4">
                     {/* Nama Kelompok */}
                     <div>
-                      <label className="text-emerald-900 block mb-2" style={{ fontSize: 12, fontWeight: 600 }}>Nama Kelompok</label>
+                      <label
+                        className="text-emerald-900 block mb-2"
+                        style={{ fontSize: 12, fontWeight: 600 }}
+                      >
+                        Nama Kelompok
+                      </label>
                       <input
                         value={groupName}
                         onChange={(e) => setGroupName(e.target.value)}
@@ -387,7 +579,12 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
 
                     {/* Anggota Kelompok */}
                     <div>
-                      <label className="text-emerald-900 block mb-2" style={{ fontSize: 12, fontWeight: 600 }}>Anggota Kelompok (Max 5)</label>
+                      <label
+                        className="text-emerald-900 block mb-2"
+                        style={{ fontSize: 12, fontWeight: 600 }}
+                      >
+                        Anggota Kelompok (Max 5)
+                      </label>
                       <div className="flex gap-2 mb-2">
                         <input
                           value={memberInput}
@@ -409,9 +606,18 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {members.map((m, i) => (
-                          <div key={i} className="bg-emerald-100 text-emerald-900 rounded-full px-3 py-1 flex items-center gap-2" style={{ fontSize: 11 }}>
+                          <div
+                            key={i}
+                            className="bg-emerald-100 text-emerald-900 rounded-full px-3 py-1 flex items-center gap-2"
+                            style={{ fontSize: 11 }}
+                          >
                             {m}
-                            <button onClick={() => removeMember(i)} className="text-emerald-700 hover:text-emerald-900">✕</button>
+                            <button
+                              onClick={() => removeMember(i)}
+                              className="text-emerald-700 hover:text-emerald-900"
+                            >
+                              ✕
+                            </button>
                           </div>
                         ))}
                       </div>
@@ -420,19 +626,35 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
                     {/* Preview Poster */}
                     {selectedImage && (
                       <div>
-                        <label className="text-emerald-900 block mb-2" style={{ fontSize: 12, fontWeight: 600 }}>Preview Poster</label>
+                        <label
+                          className="text-emerald-900 block mb-2"
+                          style={{ fontSize: 12, fontWeight: 600 }}
+                        >
+                          Preview Poster
+                        </label>
                         <div className="relative">
                           {/* WEBSWAP Story Frame */}
                           <div className="bg-gradient-to-br from-emerald-400 via-lime-400 to-yellow-300 p-4 rounded-3xl shadow-lg">
                             <div className="bg-white rounded-2xl overflow-hidden shadow-xl relative">
-                              <img src={selectedImage} alt="preview" className="w-full aspect-[3/4] object-cover" />
+                              <img
+                                src={selectedImage}
+                                alt="preview"
+                                className="w-full aspect-[3/4] object-cover"
+                              />
                               <div className="absolute top-3 left-3 bg-gradient-to-r from-emerald-500 to-lime-500 text-white rounded-full px-3 py-1.5 shadow-lg flex items-center gap-1.5">
                                 <Sparkles size={14} />
-                                <span style={{ fontSize: 11, fontWeight: 700 }}>WEBSWAP Story</span>
+                                <span style={{ fontSize: 11, fontWeight: 700 }}>
+                                  WEBSWAP Story
+                                </span>
                               </div>
                               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white">
-                                <div style={{ fontSize: 14, fontWeight: 700 }}>{groupName || "Nama Kelompok"}</div>
-                                <div className="flex items-center gap-1 mt-1" style={{ fontSize: 10 }}>
+                                <div style={{ fontSize: 14, fontWeight: 700 }}>
+                                  {groupName || "Nama Kelompok"}
+                                </div>
+                                <div
+                                  className="flex items-center gap-1 mt-1"
+                                  style={{ fontSize: 10 }}
+                                >
                                   <Users size={10} /> {members.length} anggota
                                 </div>
                               </div>
@@ -453,7 +675,12 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
                       </button>
                       <button
                         onClick={submitPoster}
-                        disabled={loading || !groupName.trim() || members.length === 0 || !selectedImage}
+                        disabled={
+                          loading ||
+                          !groupName.trim() ||
+                          members.length === 0 ||
+                          !selectedImage
+                        }
                         className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl py-2.5 disabled:opacity-50 shadow-[0_4px_0_rgba(0,0,0,0.15)]"
                         style={{ fontSize: 13, fontWeight: 600 }}
                       >
@@ -472,18 +699,32 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
                 const isExpanded = viewingPoster === poster.id;
 
                 return (
-                  <div key={poster.id} className="bg-white rounded-3xl p-4 shadow-lg border border-emerald-100">
+                  <div
+                    key={poster.id}
+                    className="bg-white rounded-3xl p-4 shadow-lg border border-emerald-100"
+                  >
                     {/* WEBSWAP Story Frame */}
                     <div className="bg-gradient-to-br from-emerald-400 via-lime-400 to-yellow-300 p-3 rounded-2xl shadow-md mb-3">
                       <div className="bg-white rounded-xl overflow-hidden shadow-lg relative">
-                        <img src={poster.imageData} alt={poster.groupName} className="w-full aspect-[3/4] object-cover" />
+                        <img
+                          src={poster.imageData}
+                          alt={poster.groupName}
+                          className="w-full aspect-[3/4] object-cover"
+                        />
                         <div className="absolute top-2 left-2 bg-gradient-to-r from-emerald-500 to-lime-500 text-white rounded-full px-2.5 py-1 shadow-lg flex items-center gap-1">
                           <Sparkles size={12} />
-                          <span style={{ fontSize: 10, fontWeight: 700 }}>WEBSWAP Story</span>
+                          <span style={{ fontSize: 10, fontWeight: 700 }}>
+                            WEBSWAP Story
+                          </span>
                         </div>
                         <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3 text-white">
-                          <div style={{ fontSize: 13, fontWeight: 700 }}>{poster.groupName}</div>
-                          <div className="flex items-center gap-1 mt-0.5" style={{ fontSize: 9 }}>
+                          <div style={{ fontSize: 13, fontWeight: 700 }}>
+                            {poster.groupName}
+                          </div>
+                          <div
+                            className="flex items-center gap-1 mt-0.5"
+                            style={{ fontSize: 9 }}
+                          >
                             <Users size={9} /> {poster.members.length} anggota
                           </div>
                         </div>
@@ -494,11 +735,21 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
                     <div className="space-y-2">
                       {/* Members */}
                       <div className="bg-emerald-50 rounded-xl px-3 py-2">
-                        <div className="text-emerald-700" style={{ fontSize: 10, fontWeight: 600 }}>Anggota:</div>
+                        <div
+                          className="text-emerald-700"
+                          style={{ fontSize: 10, fontWeight: 600 }}
+                        >
+                          Anggota:
+                        </div>
                         <div className="flex flex-wrap gap-1 mt-1">
                           {poster.members.map((m, i) => (
-                            <span key={i} className="text-emerald-900" style={{ fontSize: 10 }}>
-                              {m}{i < poster.members.length - 1 ? "," : ""}
+                            <span
+                              key={i}
+                              className="text-emerald-900"
+                              style={{ fontSize: 10 }}
+                            >
+                              {m}
+                              {i < poster.members.length - 1 ? "," : ""}
                             </span>
                           ))}
                         </div>
@@ -509,11 +760,16 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
                         <button
                           onClick={() => toggleLike(poster.id)}
                           className={`flex-1 rounded-xl py-2 flex items-center justify-center gap-1.5 transition-all ${
-                            isLiked ? "bg-rose-500 text-white" : "bg-gray-100 text-gray-700 hover:bg-rose-50"
+                            isLiked
+                              ? "bg-rose-500 text-white"
+                              : "bg-gray-100 text-gray-700 hover:bg-rose-50"
                           }`}
                           style={{ fontSize: 12, fontWeight: 600 }}
                         >
-                          <Heart size={14} fill={isLiked ? "currentColor" : "none"} />
+                          <Heart
+                            size={14}
+                            fill={isLiked ? "currentColor" : "none"}
+                          />
                           {poster.likes.length}
                         </button>
                         <button
@@ -528,11 +784,14 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
                       {/* Comments Section */}
                       <div className="bg-gray-50 rounded-xl p-2">
                         <button
-                          onClick={() => setViewingPoster(isExpanded ? null : poster.id)}
+                          onClick={() =>
+                            setViewingPoster(isExpanded ? null : poster.id)
+                          }
                           className="text-emerald-700 w-full text-left flex items-center gap-1"
                           style={{ fontSize: 11, fontWeight: 600 }}
                         >
-                          <MessageCircle size={12} /> {poster.comments.length} Komentar
+                          <MessageCircle size={12} /> {poster.comments.length}{" "}
+                          Komentar
                         </button>
 
                         {isExpanded && (
@@ -540,12 +799,27 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
                             {/* Comments List */}
                             <div className="space-y-1.5 max-h-40 overflow-y-auto">
                               {poster.comments.map((c) => (
-                                <div key={c.id} className="bg-white rounded-lg px-2 py-1.5">
+                                <div
+                                  key={c.id}
+                                  className="bg-white rounded-lg px-2 py-1.5"
+                                >
                                   <div className="flex items-center gap-1">
-                                    <span style={{ fontSize: 12 }}>{c.userAvatar}</span>
-                                    <span className="text-emerald-900" style={{ fontSize: 10, fontWeight: 600 }}>{c.userName}</span>
+                                    <span style={{ fontSize: 12 }}>
+                                      {c.userAvatar}
+                                    </span>
+                                    <span
+                                      className="text-emerald-900"
+                                      style={{ fontSize: 10, fontWeight: 600 }}
+                                    >
+                                      {c.userName}
+                                    </span>
                                   </div>
-                                  <div className="text-emerald-700 mt-0.5" style={{ fontSize: 10 }}>{c.text}</div>
+                                  <div
+                                    className="text-emerald-700 mt-0.5"
+                                    style={{ fontSize: 10 }}
+                                  >
+                                    {c.text}
+                                  </div>
                                 </div>
                               ))}
                             </div>
@@ -554,8 +828,15 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
                             <div className="flex gap-1">
                               <input
                                 value={commentDrafts[poster.id] || ""}
-                                onChange={(e) => setCommentDrafts({ ...commentDrafts, [poster.id]: e.target.value })}
-                                onKeyDown={(e) => e.key === "Enter" && addComment(poster.id)}
+                                onChange={(e) =>
+                                  setCommentDrafts({
+                                    ...commentDrafts,
+                                    [poster.id]: e.target.value,
+                                  })
+                                }
+                                onKeyDown={(e) =>
+                                  e.key === "Enter" && addComment(poster.id)
+                                }
                                 placeholder="Tulis komentar..."
                                 className="flex-1 bg-white rounded-lg px-2 py-1.5 outline-none border border-gray-200 focus:border-emerald-300"
                                 style={{ fontSize: 10 }}
@@ -572,7 +853,10 @@ export function MisiProyek({ compact = false }: { compact?: boolean }) {
                       </div>
 
                       {/* Timestamp */}
-                      <div className="text-emerald-700/50 text-center" style={{ fontSize: 9 }}>
+                      <div
+                        className="text-emerald-700/50 text-center"
+                        style={{ fontSize: 9 }}
+                      >
                         {new Date(poster.timestamp).toLocaleString("id-ID", {
                           day: "numeric",
                           month: "short",
@@ -679,4 +963,3 @@ export function ProjectMini() {
     </div>
   );
 }
-

@@ -25,7 +25,13 @@ function timeAgo(d: string) {
 }
 
 export function NotificationBell({ size = "md" }: { size?: "sm" | "md" }) {
-  const { notifications, markAllNotifRead, clearNotifs, unreadDiscussionsCount, setTab } = useStore();
+  const {
+    notifications,
+    markAllNotifRead,
+    clearNotifs,
+    unreadDiscussionsCount,
+    setTab,
+  } = useStore();
   const [open, setOpen] = useState(false);
   const [, force] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
@@ -44,7 +50,8 @@ export function NotificationBell({ size = "md" }: { size?: "sm" | "md" }) {
   useEffect(() => {
     if (!open) return;
     const onDoc = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node))
+        setOpen(false);
     };
     document.addEventListener("mousedown", onDoc);
     return () => document.removeEventListener("mousedown", onDoc);
@@ -87,7 +94,9 @@ export function NotificationBell({ size = "md" }: { size?: "sm" | "md" }) {
             style={{ fontSize: 10, fontWeight: 600 }}
           >
             <span className="mr-1">{latest[0].emoji}</span>
-            {latest[0].title.length > 28 ? latest[0].title.slice(0, 27) + "…" : latest[0].title}
+            {latest[0].title.length > 28
+              ? latest[0].title.slice(0, 27) + "…"
+              : latest[0].title}
           </motion.div>
         )}
       </AnimatePresence>
@@ -103,9 +112,14 @@ export function NotificationBell({ size = "md" }: { size?: "sm" | "md" }) {
             <div className="bg-gradient-to-r from-emerald-500 to-lime-500 text-white px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Sparkles size={16} />
-                <span style={{ fontSize: 14, fontWeight: 700 }}>Notifikasi Live</span>
+                <span style={{ fontSize: 14, fontWeight: 700 }}>
+                  Notifikasi Live
+                </span>
               </div>
-              <button onClick={() => setOpen(false)} className="w-7 h-7 rounded-full bg-white/20 grid place-items-center">
+              <button
+                onClick={() => setOpen(false)}
+                className="w-7 h-7 rounded-full bg-white/20 grid place-items-center"
+              >
                 <X size={14} />
               </button>
             </div>
@@ -115,10 +129,18 @@ export function NotificationBell({ size = "md" }: { size?: "sm" | "md" }) {
                 {notifications.length} aktivitas tercatat
               </span>
               <div className="flex items-center gap-2">
-                <button onClick={markAllNotifRead} className="text-emerald-700 flex items-center gap-1" style={{ fontSize: 11 }}>
+                <button
+                  onClick={markAllNotifRead}
+                  className="text-emerald-700 flex items-center gap-1"
+                  style={{ fontSize: 11 }}
+                >
                   <CheckCheck size={12} /> Tandai dibaca
                 </button>
-                <button onClick={clearNotifs} className="text-rose-500 flex items-center gap-1" style={{ fontSize: 11 }}>
+                <button
+                  onClick={clearNotifs}
+                  className="text-rose-500 flex items-center gap-1"
+                  style={{ fontSize: 11 }}
+                >
                   <Trash2 size={12} /> Hapus
                 </button>
               </div>
@@ -126,22 +148,39 @@ export function NotificationBell({ size = "md" }: { size?: "sm" | "md" }) {
 
             <div className="max-h-[420px] overflow-y-auto p-3 space-y-2">
               {unreadDiscussionsCount > 0 && (
-                <div 
+                <div
                   onClick={() => {
                     setTab("diskusi");
                     setOpen(false);
                   }}
                   className="bg-gradient-to-tr from-sky-50 to-indigo-50 border-2 border-sky-200/80 rounded-2xl p-3 flex items-start gap-3 cursor-pointer hover:border-sky-300 transition-all hover:scale-[1.02] shadow-sm text-left relative overflow-hidden group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-sky-100 grid place-items-center shrink-0 shadow-inner" style={{ fontSize: 20 }}>
-                    <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Speech%20balloon/3D/speech_balloon_3d.png" className="w-7 h-7 object-contain drop-shadow" alt="diskusi" />
+                  <div
+                    className="w-10 h-10 rounded-xl bg-sky-100 grid place-items-center shrink-0 shadow-inner"
+                    style={{ fontSize: 20 }}
+                  >
+                    <img
+                      src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Speech%20balloon/3D/speech_balloon_3d.png"
+                      className="w-7 h-7 object-contain drop-shadow"
+                      alt="diskusi"
+                    />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-sky-950 font-black" style={{ fontSize: 13, fontWeight: 800 }}>
+                    <div
+                      className="text-sky-950 font-black"
+                      style={{ fontSize: 13, fontWeight: 800 }}
+                    >
                       Diskusi kelas baru! 💬
                     </div>
-                    <div className="text-sky-800 leading-tight mt-0.5" style={{ fontSize: 11, fontWeight: 700 }}>
-                      Ada <span className="text-rose-500 font-extrabold">{unreadDiscussionsCount}</span> pesan belum dibaca di forum diskusi.
+                    <div
+                      className="text-sky-800 leading-tight mt-0.5"
+                      style={{ fontSize: 11, fontWeight: 700 }}
+                    >
+                      Ada{" "}
+                      <span className="text-rose-500 font-extrabold">
+                        {unreadDiscussionsCount}
+                      </span>{" "}
+                      pesan belum dibaca di forum diskusi.
                     </div>
                     <div className="text-sky-600 font-black mt-1 uppercase tracking-wider text-[9px] flex items-center gap-1">
                       Klik untuk Membuka &rarr;
@@ -153,7 +192,8 @@ export function NotificationBell({ size = "md" }: { size?: "sm" | "md" }) {
                 <div className="text-center py-8">
                   <div className="text-4xl mb-1">🔔</div>
                   <div className="text-emerald-700/70" style={{ fontSize: 12 }}>
-                    Belum ada notifikasi. Yuk kerjakan kuis atau diskusi untuk dapat poin & lencana!
+                    Belum ada notifikasi. Yuk kerjakan kuis atau diskusi untuk
+                    dapat poin & lencana!
                   </div>
                 </div>
               )}
@@ -164,19 +204,31 @@ export function NotificationBell({ size = "md" }: { size?: "sm" | "md" }) {
                   animate={{ opacity: 1, x: 0 }}
                   className={`rounded-2xl border p-3 flex items-start gap-3 ${KIND_STYLE[n.kind]}`}
                 >
-                  <div className="w-9 h-9 rounded-xl bg-white grid place-items-center shrink-0 shadow-sm" style={{ fontSize: 20 }}>
+                  <div
+                    className="w-9 h-9 rounded-xl bg-white grid place-items-center shrink-0 shadow-sm"
+                    style={{ fontSize: 20 }}
+                  >
                     {n.emoji}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-emerald-900" style={{ fontSize: 13, fontWeight: 700 }}>
+                    <div
+                      className="text-emerald-900"
+                      style={{ fontSize: 13, fontWeight: 700 }}
+                    >
                       {n.title}
                     </div>
                     {n.detail && (
-                      <div className="text-emerald-800/80 mt-0.5" style={{ fontSize: 11 }}>
+                      <div
+                        className="text-emerald-800/80 mt-0.5"
+                        style={{ fontSize: 11 }}
+                      >
                         {n.detail}
                       </div>
                     )}
-                    <div className="text-emerald-700/60 mt-1" style={{ fontSize: 10 }}>
+                    <div
+                      className="text-emerald-700/60 mt-1"
+                      style={{ fontSize: 10 }}
+                    >
                       {timeAgo(n.date)}
                     </div>
                   </div>

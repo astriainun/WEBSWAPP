@@ -1,25 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        function createStoragePolyfill() {
+          var store = {};
+          return {
+            getItem: function (key) {
+              return key in store ? store[key] : null;
+            },
+            setItem: function (key, value) {
+              store[key] = String(value);
+            },
+            removeItem: function (key) {
+              delete store[key];
+            },
+            clear: function () {
+              store = {};
+            },
+            key: function (index) {
+              var keys = Object.keys(store);
+              return index >= 0 && index < keys.length ? keys[index] : null;
+            },
+            get length() {
+              return Object.keys(store).length;
+            },
+          };
+        }
 
-  <!DOCTYPE html>
-  <html lang="en">
-    <head>
-      
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>WEBSWAP</title>
-      <meta name="description" content="Engaging educational dashboard offering gamified learning, quizzes, and projects designed for primary students with interactive games and leaderboards." />
-      <meta name="robots" content="noindex, nofollow" />
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
-      <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
-      
-    </head>
+        var localMock = createStoragePolyfill();
+        var sessionMock = createStoragePolyfill();
 
-    <body>
-      
-      <div id="root"></div>
-      <script type="module" src="/src/main.tsx"></script>
-      
-    </body>
-  </html>
-  
+        var isLocalSupported = false;
+        try {
+          if (
+            typeof window !== "undefined" &&
+            "localStorage" in window &&
+            window.localStorage !== null
+          ) {
+            window.localStorage.setItem("__test__", "1");
+            window.localStorage.removeItem("__test__");
+            isLocalSupported = true;
+          }
+        } catch (e) {
+          isLocalSupported = false;
+        }
+
+        var isSessionSupported = false;
+        try {
+          if (
+            typeof window !== "undefined" &&
+            "sessionStorage" in window &&
+            window.sessionStorage !== null
+          ) {
+            window.sessionStorage.setItem("__test__", "1");
+            window.sessionStorage.removeItem("__test__");
+            isSessionSupported = true;
+          }
+        } catch (e) {
+          isSessionSupported = false;
+        }
+
+        if (!isLocalSupported) {
+          try {
+            Object.defineProperty(Window.prototype, "localStorage", {
+              get: function () {
+                return localMock;
+              },
+              configurable: true,
+              enumerable: true,
+            });
+          } catch (e) {
+            try {
+              Object.defineProperty(window, "localStorage", {
+                get: function () {
+                  return localMock;
+                },
+                configurable: true,
+                enumerable: true,
+              });
+            } catch (err) {
+              try {
+                window.localStorage = localMock;
+              } catch (e3) {}
+            }
+          }
+        }
+
+        if (!isSessionSupported) {
+          try {
+            Object.defineProperty(Window.prototype, "sessionStorage", {
+              get: function () {
+                return sessionMock;
+              },
+              configurable: true,
+              enumerable: true,
+            });
+          } catch (e) {
+            try {
+              Object.defineProperty(window, "sessionStorage", {
+                get: function () {
+                  return sessionMock;
+                },
+                configurable: true,
+                enumerable: true,
+              });
+            } catch (err) {
+              try {
+                window.sessionStorage = sessionMock;
+              } catch (e3) {}
+            }
+          }
+        }
+
+        var isIDBSupported = false;
+        try {
+          isIDBSupported = "indexedDB" in window && window.indexedDB !== null;
+        } catch (e) {
+          isIDBSupported = false;
+        }
+        if (!isIDBSupported) {
+          try {
+            Object.defineProperty(window, "indexedDB", {
+              get: function () {
+                return undefined;
+              },
+              configurable: true,
+              enumerable: true,
+            });
+          } catch (e) {}
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WEBSWAP</title>
+    <meta
+      name="description"
+      content="Engaging educational dashboard offering gamified learning, quizzes, and projects designed for primary students with interactive games and leaderboards."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Poppins:wght@400;500;600;700;800&family=DynaPuff:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      #root {
+        height: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

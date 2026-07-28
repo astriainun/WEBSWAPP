@@ -23,7 +23,10 @@ declare module "*.jpeg" {
 
 declare module "react-dom/client" {
   import { ReactNode } from "react";
-  export function createRoot(container: Element | DocumentFragment | null, options?: any): {
+  export function createRoot(
+    container: Element | DocumentFragment | null,
+    options?: any,
+  ): {
     render(children: ReactNode): void;
     unmount(): void;
   };

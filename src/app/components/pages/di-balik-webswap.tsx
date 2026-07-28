@@ -1,4 +1,11 @@
-import { GraduationCap, BookOpen, Code2, Heart, ScrollText, User } from "lucide-react";
+import {
+  GraduationCap,
+  BookOpen,
+  Code2,
+  Heart,
+  ScrollText,
+  User,
+} from "lucide-react";
 
 const PEMBIMBING = [
   {
@@ -7,8 +14,7 @@ const PEMBIMBING = [
     nip: "196201061986031004",
     initial: "DM",
     color: "from-emerald-500 to-green-700",
-    role:
-      "Mengarahkan dan membimbing penyusunan landasan teoretis, penguatan substansi pedagogik, serta tahapan metodologi penelitian Design and Development (D&D) guna memastikan media pembelajaran WEBSWAP memiliki nilai guna yang tepat sasaran bagi siswa sekolah dasar.",
+    role: "Mengarahkan dan membimbing penyusunan landasan teoretis, penguatan substansi pedagogik, serta tahapan metodologi penelitian Design and Development (D&D) guna memastikan media pembelajaran WEBSWAP memiliki nilai guna yang tepat sasaran bagi siswa sekolah dasar.",
   },
   {
     label: "Dosen Pembimbing II",
@@ -16,8 +22,7 @@ const PEMBIMBING = [
     nip: "199512212024062001",
     initial: "ML",
     color: "from-sky-500 to-indigo-600",
-    role:
-      "Mengarahkan dan membimbing perancangan teknis antarmuka, efektivitas media pembelajaran interaktif, serta operasionalisasi sistem agar selaras dengan karakteristik belajar dan taraf perkembangan kognitif siswa sekolah dasar.",
+    role: "Mengarahkan dan membimbing perancangan teknis antarmuka, efektivitas media pembelajaran interaktif, serta operasionalisasi sistem agar selaras dengan karakteristik belajar dan taraf perkembangan kognitif siswa sekolah dasar.",
   },
 ];
 
@@ -32,12 +37,18 @@ export function DiBalikWebswap() {
             <ScrollText size={26} />
           </div>
           <div>
-            <div className="text-emerald-900" style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.2 }}>
+            <div
+              className="text-emerald-900"
+              style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.2 }}
+            >
               Tim Pengembang dan Pembimbing WEBSWAP
             </div>
-            <div className="text-emerald-800/80 mt-1.5" style={{ fontSize: 13 }}>
-              Informasi Representatif mengenai Dosen Pembimbing Skripsi dan Peneliti Pengembang
-              Media Pembelajaran Interaktif.
+            <div
+              className="text-emerald-800/80 mt-1.5"
+              style={{ fontSize: 13 }}
+            >
+              Informasi Representatif mengenai Dosen Pembimbing Skripsi dan
+              Peneliti Pengembang Media Pembelajaran Interaktif.
             </div>
           </div>
         </div>
@@ -47,7 +58,10 @@ export function DiBalikWebswap() {
       <div className="rounded-3xl bg-white border border-emerald-100 shadow-sm p-6">
         <div className="flex items-center gap-2 mb-4">
           <GraduationCap className="text-emerald-700" size={20} />
-          <div className="text-emerald-900" style={{ fontSize: 16, fontWeight: 800 }}>
+          <div
+            className="text-emerald-900"
+            style={{ fontSize: 16, fontWeight: 800 }}
+          >
             Dosen Pembimbing Skripsi
           </div>
         </div>
@@ -58,8 +72,10 @@ export function DiBalikWebswap() {
               key={p.name}
               className="rounded-2xl border border-emerald-100 bg-gradient-to-b from-white to-emerald-50/30 p-5"
             >
-              <div className="text-emerald-700 mb-3 inline-block bg-emerald-50 border border-emerald-200 rounded-full px-3 py-0.5"
-                style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.4 }}>
+              <div
+                className="text-emerald-700 mb-3 inline-block bg-emerald-50 border border-emerald-200 rounded-full px-3 py-0.5"
+                style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.4 }}
+              >
                 {p.label.toUpperCase()}
               </div>
 
@@ -71,25 +87,40 @@ export function DiBalikWebswap() {
                 >
                   {p.initial}
                 </div>
-                <div className="absolute bottom-1 left-0 right-0 text-center text-emerald-700/70" style={{ fontSize: 9 }}>
+                <div
+                  className="absolute bottom-1 left-0 right-0 text-center text-emerald-700/70"
+                  style={{ fontSize: 9 }}
+                >
                   Pasfoto Formal · 3×4
                 </div>
               </div>
 
               <div className="text-center">
-                <div className="text-emerald-900" style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.25 }}>
+                <div
+                  className="text-emerald-900"
+                  style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.25 }}
+                >
                   {p.name}
                 </div>
-                <div className="text-emerald-700/80 mt-0.5" style={{ fontSize: 11 }}>
+                <div
+                  className="text-emerald-700/80 mt-0.5"
+                  style={{ fontSize: 11 }}
+                >
                   NIP. {p.nip}
                 </div>
               </div>
 
               <div className="mt-3 pt-3 border-t border-emerald-100">
-                <div className="text-emerald-700 mb-1" style={{ fontSize: 11, fontWeight: 700 }}>
+                <div
+                  className="text-emerald-700 mb-1"
+                  style={{ fontSize: 11, fontWeight: 700 }}
+                >
                   Peran Pembimbingan
                 </div>
-                <p className="text-emerald-900/90 text-justify leading-relaxed" style={{ fontSize: 12 }}>
+                <p
+                  className="text-emerald-900/90 text-justify leading-relaxed"
+                  style={{ fontSize: 12 }}
+                >
                   {p.role}
                 </p>
               </div>
@@ -102,7 +133,10 @@ export function DiBalikWebswap() {
       <div className="rounded-3xl bg-white border border-emerald-100 shadow-sm p-6">
         <div className="flex items-center gap-2 mb-4">
           <User className="text-emerald-700" size={20} />
-          <div className="text-emerald-900" style={{ fontSize: 16, fontWeight: 800 }}>
+          <div
+            className="text-emerald-900"
+            style={{ fontSize: 16, fontWeight: 800 }}
+          >
             Peneliti dan Pengembang Media
           </div>
         </div>
@@ -117,16 +151,27 @@ export function DiBalikWebswap() {
               >
                 AN
               </div>
-              <div className="absolute bottom-1 left-0 right-0 text-center text-emerald-700/70" style={{ fontSize: 9 }}>
+              <div
+                className="absolute bottom-1 left-0 right-0 text-center text-emerald-700/70"
+                style={{ fontSize: 9 }}
+              >
                 Pasfoto Formal/Semiformal · 3×4
               </div>
             </div>
             <div className="text-center mt-3">
-              <div className="text-emerald-900" style={{ fontSize: 16, fontWeight: 800 }}>
+              <div
+                className="text-emerald-900"
+                style={{ fontSize: 16, fontWeight: 800 }}
+              >
                 Astri Ainun Najib
               </div>
-              <div className="text-emerald-700/80" style={{ fontSize: 11 }}>NIM. 2202125</div>
-              <div className="mt-2 inline-block bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full px-3 py-1" style={{ fontSize: 10, fontWeight: 700 }}>
+              <div className="text-emerald-700/80" style={{ fontSize: 11 }}>
+                NIM. 2202125
+              </div>
+              <div
+                className="mt-2 inline-block bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full px-3 py-1"
+                style={{ fontSize: 10, fontWeight: 700 }}
+              >
                 💚 Sapaan Media: Kak Ainun
               </div>
             </div>
@@ -136,55 +181,46 @@ export function DiBalikWebswap() {
           <div className="md:col-span-2 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3">
-                <div className="text-emerald-700/80" style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.5 }}>
+                <div
+                  className="text-emerald-700/80"
+                  style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.5 }}
+                >
                   PROGRAM STUDI
                 </div>
-                <div className="text-emerald-900 mt-0.5" style={{ fontSize: 13, fontWeight: 700 }}>
-                  Pendidikan Guru Sekolah Dasar (PGSD)
+                <div
+                  className="text-emerald-900 mt-0.5"
+                  style={{ fontSize: 13, fontWeight: 700 }}
+                >
+                  Pendidikan Guru Sekolah Dasar
                 </div>
               </div>
               <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3">
-                <div className="text-emerald-700/80" style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.5 }}>
-                  INSTANSI
+                <div
+                  className="text-emerald-700/80"
+                  style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.5 }}
+                >
+                  UNIVERSITAS
                 </div>
-                <div className="text-emerald-900 mt-0.5" style={{ fontSize: 13, fontWeight: 700 }}>
+                <div
+                  className="text-emerald-900 mt-0.5"
+                  style={{ fontSize: 13, fontWeight: 700 }}
+                >
                   Universitas Pendidikan Indonesia
                 </div>
               </div>
             </div>
 
             <div className="rounded-xl border border-emerald-100 bg-white p-4">
-              <div className="flex items-center gap-2 mb-2">
-                <BookOpen size={14} className="text-emerald-700" />
-                <div className="text-emerald-900" style={{ fontSize: 12, fontWeight: 800 }}>
-                  Deskripsi Pengembang
-                </div>
-              </div>
-              <blockquote className="border-l-4 border-emerald-400 pl-3 text-emerald-900/90 text-justify italic leading-relaxed" style={{ fontSize: 12 }}>
-                “Astri Ainun Najib adalah mahasiswa peneliti yang bertindak sebagai pembuat media ini. WEBSWAP dirancang untuk tujuan skripsi dan menghadirkan pengalaman belajar lingkungan yang modern, interaktif, dan mudah diakses siapa saja.”
-              </blockquote>
-            </div>
-
-            <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-4">
-              <div className="flex items-center gap-2 mb-1.5">
-                <Code2 size={14} className="text-emerald-700" />
-                <div className="text-emerald-900" style={{ fontSize: 12, fontWeight: 800 }}>
-                  Spesifikasi Teknis Pengembangan
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  "React 18 + TypeScript",
-                  "Tailwind CSS v4",
-                  "Motion / Framer",
-                  "Lucide Icons",
-                  "Context API + localStorage",
-                  "Vibe Coding Approach",
-                ].map((s) => (
-                  <span key={s} className="bg-white border border-emerald-200 text-emerald-700 rounded-full px-2.5 py-1" style={{ fontSize: 10, fontWeight: 600 }}>
-                    {s}
-                  </span>
-                ))}
+              <div
+                className="text-emerald-900/90 text-justify leading-relaxed flex flex-col gap-3"
+                style={{ fontSize: 13 }}
+              >
+                <p>
+                  Astri adalah mahasiswa peneliti yang bertindak sebagai Solo AI Driven Developer (Pengembang Tunggal) dengan menggunakan teknik komputasi modern, yaitu Agentic Software Engineering. Pengembangan sistem berbasis web ini menggunakan ekosistem TypeScript. Sisi antarmuka (Front-end) dikembangkan dengan React + Tailwind CSS, sementara Back-end dan Deployment memanfaatkan infrastruktur Cloud Serverless.
+                </p>
+                <p>
+                  Pembuatan aset desain karakter maskot utama, grafis UI/UX, dan animasi dirancang serta dibuat murni secara mandiri (custom aset). Tools pendukung pengembangan yang digunakan meliputi Figma, Google AI Studio, dan Google Cloud Run.
+                </p>
               </div>
             </div>
           </div>
@@ -196,17 +232,25 @@ export function DiBalikWebswap() {
         <div className="absolute top-3 right-4 text-5xl opacity-15">💐</div>
         <div className="flex items-center gap-2 mb-3 relative">
           <Heart className="text-rose-500" size={18} />
-          <div className="text-emerald-900" style={{ fontSize: 15, fontWeight: 800 }}>
+          <div
+            className="text-emerald-900"
+            style={{ fontSize: 15, fontWeight: 800 }}
+          >
             Ucapan Terima Kasih
           </div>
         </div>
-        <p className="text-emerald-900/90 text-justify leading-relaxed relative" style={{ fontSize: 13 }}>
-          “Peneliti menyampaikan ucapan terima kasih yang sebesar-besarnya kepada{" "}
-          <b>Dr. H. Dede Margo Irianto, M.Pd.</b> dan <b>Ibu Mega Laeni, S.Pd., M.Si.</b> atas
-          segala arahan, kesabaran, dan bimbingan yang bernilai selama proses penyusunan skripsi
-          serta pengembangan media ini. Apresiasi dan terima kasih pula ditujukan kepada seluruh
-          pihak yang telah memberikan dukungan sehingga media edukasi WEBSWAP dapat terealisasi
-          sebagai instrumen pembelajaran pemilahan sampah yang bermanfaat di sekolah dasar.”
+        <p
+          className="text-emerald-900/90 text-justify leading-relaxed relative"
+          style={{ fontSize: 13 }}
+        >
+          “Peneliti menyampaikan ucapan terima kasih yang sebesar-besarnya
+          kepada <b>Dr. H. Dede Margo Irianto, M.Pd.</b> dan{" "}
+          <b>Ibu Mega Laeni, S.Pd., M.Si.</b> atas segala arahan, kesabaran, dan
+          bimbingan yang bernilai selama proses penyusunan skripsi serta
+          pengembangan media ini. Apresiasi dan terima kasih pula ditujukan
+          kepada seluruh pihak yang telah memberikan dukungan sehingga media
+          edukasi WEBSWAP dapat terealisasi sebagai instrumen pembelajaran
+          pemilahan sampah yang bermanfaat di sekolah dasar.”
         </p>
       </div>
 

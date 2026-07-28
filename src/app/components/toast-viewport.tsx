@@ -13,7 +13,9 @@ export function ToastViewport() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10 }}
             className={`px-4 py-2.5 rounded-2xl shadow-lg border ${
-              t.type === "success" ? "bg-emerald-500 text-white border-emerald-600" : "bg-amber-500 text-white border-amber-600"
+              t.type === "success"
+                ? "bg-emerald-500 text-white border-emerald-600"
+                : "bg-amber-500 text-white border-amber-600"
             }`}
             style={{ fontSize: 13, fontWeight: 600 }}
           >

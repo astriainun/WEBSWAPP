@@ -9,6 +9,8 @@
         "kelas": { "type": "string", "description": "Class name" },
         "nickname": { "type": "string", "description": "Nickname" },
         "avatar": { "type": "string", "description": "Avatar URL or emoji" },
+        "email": { "type": "string", "description": "Email address" },
+        "role": { "type": "string", "description": "Role: student or guru" },
         "registeredAt": { "type": "string", "format": "date-time" },
         "xp": { "type": "number", "description": "Experience points" },
         "level": { "type": "number", "description": "Current level" },
@@ -18,6 +20,32 @@
         "gamesDone": { "type": "number", "description": "Games completed" }
       },
       "required": ["fullName", "kelas", "nickname", "registeredAt", "xp", "level", "streak", "stars", "quizzesDone", "gamesDone"]
+    },
+    "Activity": {
+      "title": "Global Activity",
+      "description": "A stream of actions done by users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userAvatar": { "type": "string" },
+        "action": { "type": "string" },
+        "target": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "action", "date"]
+    },
+    "ProfileVisit": {
+      "title": "Profile Visit",
+      "description": "Who visited a user's profile",
+      "type": "object",
+      "properties": {
+        "visitorId": { "type": "string" },
+        "visitorName": { "type": "string" },
+        "visitorAvatar": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["visitorId", "visitorName", "visitorAvatar", "date"]
     },
     "QuizEntry": {
       "title": "QuizEntry",
@@ -82,6 +110,14 @@
     "students/{studentId}": {
       "schema": { "$ref": "#/entities/Student" },
       "description": "Stores student profiles and their progress"
+    },
+    "students/{studentId}/visits/{visitId}": {
+      "schema": { "$ref": "#/entities/ProfileVisit" },
+      "description": "Stores profile visits log"
+    },
+    "activities/{activityId}": {
+      "schema": { "$ref": "#/entities/Activity" },
+      "description": "Stores global activities of all students"
     },
     "quiz_entries/{entryId}": {
       "schema": { "$ref": "#/entities/QuizEntry" },
